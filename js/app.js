@@ -247,6 +247,36 @@ function showToast(message, duration = 3000) {
 // Export for demos
 window.showToast = showToast;
 
+// ============ Visit Counter ============
+function initVisitCounter() {
+    // Local visits (per device)
+    const localKey = 'dokray-visit-count';
+    const localCount = (parseInt(localStorage.getItem(localKey)) || 0) + 1;
+    localStorage.setItem(localKey, localCount);
+    const footerEl = document.getElementById('footer-visits');
+    if (footerEl) footerEl.textContent = `Your visits: ${localCount}`;
+
+    // Global counter (free API, no signup, no cost)
+    fetchGlobalVisitCount();
+}
+
+async function fetchGlobalVisitCount() {
+    const el = document.getElementById('stat-visits');
+    if (!el) return;
+
+    try {
+        const res = await fetch('https://api.counterapi.dev/v1/d0kray-github-io/visits/up');
+        if (res.ok) {
+            const data = await res.json();
+            animateNumber('stat-visits', data.count);
+        }
+    } catch {
+        // Fallback to local count if API is unreachable
+        const localCount = parseInt(localStorage.getItem('dokray-visit-count')) || 1;
+        el.textContent = localCount;
+    }
+}
+
 // ============ Hero Section ============
 function initHero() {
     // Animate stats
@@ -254,6 +284,9 @@ function initHero() {
     animateNumber('stat-apis', supported);
     animateNumber('stat-demos', 15);
     animateNumber('stat-lines', 4500);
+
+    // Visit counter
+    initVisitCounter();
 
     // Populate feature grid
     const grid = document.getElementById('feature-grid');
