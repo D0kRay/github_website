@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found — D0kRay.io</title>
+    <script>
+        // GitHub Pages SPA hack: redirect 404s back to index.html with the path as a query param
+        // This allows client-side routing to handle the URL
+        const path = window.location.pathname;
+        const search = window.location.search;
+        const hash = window.location.hash;
+        // Only redirect if it's not a real file (no extension or common web extensions)
+        if (!path.match(/\.(html|js|css|json|png|jpg|svg|ico|xml|txt|woff2?)$/)) {
+            window.location.replace('/' + '?p=' + encodeURIComponent(path) + (search ? '&q=' + encodeURIComponent(search) : '') + hash);
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0f;
+            color: #e8e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        h1 { font-size: 8rem; font-weight: 900; background: linear-gradient(135deg, #00f5ff, #b400ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        p { color: #a0a0b8; margin: 1rem 0; font-size: 1.2rem; }
+        a {
+            color: #00f5ff;
+            text-decoration: none;
+            padding: 0.75rem 2rem;
+            border: 2px solid #00f5ff;
+            border-radius: 999px;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+        a:hover { background: #00f5ff; color: #000; }
+    </style>
+</head>
+<body>
+    <h1>404</h1>
+    <p>This page doesn't exist — but the SPA router might know where to go.</p>
+    <a href="/">← Back to Home</a>
+</body>
+</html>

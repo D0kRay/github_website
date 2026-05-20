@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>https://D0kRay.github.io/</loc><priority>1.0</priority></url>
+    <url><loc>https://D0kRay.github.io/css-demos</loc><priority>0.8</priority></url>
+    <url><loc>https://D0kRay.github.io/audio</loc><priority>0.8</priority></url>
+    <url><loc>https://D0kRay.github.io/canvas</loc><priority>0.8</priority></url>
+    <url><loc>https://D0kRay.github.io/webgl</loc><priority>0.8</priority></url>
+    <url><loc>https://D0kRay.github.io/speech</loc><priority>0.8</priority></url>
+    <url><loc>https://D0kRay.github.io/camera</loc><priority>0.8</priority></url>
+    <url><loc>https://D0kRay.github.io/location</loc><priority>0.7</priority></url>
+    <url><loc>https://D0kRay.github.io/sensors</loc><priority>0.7</priority></url>
+    <url><loc>https://D0kRay.github.io/storage</loc><priority>0.7</priority></url>
+    <url><loc>https://D0kRay.github.io/workers</loc><priority>0.7</priority></url>
+    <url><loc>https://D0kRay.github.io/webrtc</loc><priority>0.7</priority></url>
+    <url><loc>https://D0kRay.github.io/components</loc><priority>0.7</priority></url>
+    <url><loc>https://D0kRay.github.io/more</loc><priority>0.7</priority></url>
+    <url><loc>https://D0kRay.github.io/github</loc><priority>0.7</priority></url>
+</urlset>

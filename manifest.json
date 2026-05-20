@@ -1,0 +1,79 @@
+{
+    "name": "D0kRay Web API Showcase",
+    "short_name": "D0kRay.io",
+    "description": "Maximum functionality demo on free GitHub Pages — PWA, WebGL, Audio, Speech, Camera, and 25+ browser APIs.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0a0a0f",
+    "theme_color": "#0a0a0f",
+    "orientation": "any",
+    "scope": "/",
+    "categories": ["education", "utilities", "entertainment"],
+    "icons": [
+        {
+            "src": "/assets/icons/icon-72.png",
+            "sizes": "72x72",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/icons/icon-96.png",
+            "sizes": "96x96",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/icons/icon-128.png",
+            "sizes": "128x128",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/icons/icon-144.png",
+            "sizes": "144x144",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/icons/icon-152.png",
+            "sizes": "152x152",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/icons/icon-384.png",
+            "sizes": "384x384",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/icons/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ],
+    "screenshots": [],
+    "shortcuts": [
+        {
+            "name": "Audio Demo",
+            "url": "/audio",
+            "description": "Web Audio API synthesizer and visualizer"
+        },
+        {
+            "name": "WebGL Demo",
+            "url": "/webgl",
+            "description": "3D rendering with raw WebGL shaders"
+        },
+        {
+            "name": "Camera Demo",
+            "url": "/camera",
+            "description": "Live camera feed with filters"
+        }
+    ]
+}

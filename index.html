@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A comprehensive showcase of every browser API and web capability possible on free GitHub Pages hosting.">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="color-scheme" content="dark light">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="D0kRay — Web API Showcase">
+    <meta property="og:description" content="Maximum functionality demo on free GitHub Pages: PWA, WebGL, Audio, Speech, Camera, and 25+ browser APIs.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://D0kRay.github.io">
+    <meta property="og:image" content="https://D0kRay.github.io/assets/icons/og-image.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="D0kRay — Web API Showcase">
+    <meta name="twitter:description" content="Maximum functionality demo on free GitHub Pages.">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/css/style.css" as="style">
+    <link rel="preload" href="/js/app.js" as="script" crossorigin>
+
+    <!-- Leaflet CSS for map demos -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <title>D0kRay — Web API Showcase</title>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader" class="loader" aria-hidden="true">
+        <div class="loader-ring"></div>
+        <p>Initializing...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header glass" id="header">
+        <div class="header-inner">
+            <a href="/" class="logo" aria-label="Home">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">D0kRay<span class="neon">.io</span></span>
+            </a>
+            <nav class="nav" id="nav" aria-label="Main navigation">
+                <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="/" class="nav-link active" data-section="home">Home</a></li>
+                    <li><a href="/css-demos" class="nav-link" data-section="css-demos">CSS</a></li>
+                    <li><a href="/audio" class="nav-link" data-section="audio">Audio</a></li>
+                    <li><a href="/canvas" class="nav-link" data-section="canvas">Canvas</a></li>
+                    <li><a href="/webgl" class="nav-link" data-section="webgl">WebGL</a></li>
+                    <li><a href="/speech" class="nav-link" data-section="speech">Speech</a></li>
+                    <li><a href="/camera" class="nav-link" data-section="camera">Camera</a></li>
+                    <li><a href="/location" class="nav-link" data-section="location">Location</a></li>
+                    <li><a href="/sensors" class="nav-link" data-section="sensors">Sensors</a></li>
+                    <li><a href="/storage" class="nav-link" data-section="storage">Storage</a></li>
+                    <li><a href="/workers" class="nav-link" data-section="workers">Workers</a></li>
+                    <li><a href="/webrtc" class="nav-link" data-section="webrtc">WebRTC</a></li>
+                    <li><a href="/components" class="nav-link" data-section="components">Components</a></li>
+                    <li><a href="/more" class="nav-link" data-section="more">More APIs</a></li>
+                    <li><a href="/github" class="nav-link" data-section="github">GitHub</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme" title="Toggle dark/light theme">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                </button>
+                <button id="install-btn" class="btn-icon hidden" aria-label="Install app" title="Install as app">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                </button>
+                <button id="fullscreen-btn" class="btn-icon" aria-label="Toggle fullscreen" title="Fullscreen">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main" class="main">
+        <!-- Home Section -->
+        <section id="section-home" class="section active" aria-labelledby="home-title">
+            <div class="hero">
+                <div class="hero-bg">
+                    <canvas id="hero-canvas" aria-hidden="true" tabindex="-1"></canvas>
+                </div>
+                <div class="hero-content">
+                    <h1 id="home-title" class="hero-title">
+                        <span class="glitch" data-text="Web API Showcase">Web API Showcase</span>
+                    </h1>
+                    <p class="hero-subtitle">Demonstrating the <span class="neon">maximum possible functionality</span> on a free GitHub Pages site. No server. No build tools. Pure browser power.</p>
+                    <div class="hero-stats" id="hero-stats">
+                        <div class="stat glass">
+                            <span class="stat-number" id="stat-apis">0</span>
+                            <span class="stat-label">Browser APIs</span>
+                        </div>
+                        <div class="stat glass">
+                            <span class="stat-number" id="stat-demos">0</span>
+                            <span class="stat-label">Interactive Demos</span>
+                        </div>
+                        <div class="stat glass">
+                            <span class="stat-number" id="stat-lines">0</span>
+                            <span class="stat-label">Lines of Code</span>
+                        </div>
+                        <div class="stat glass">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Dependencies</span>
+                        </div>
+                    </div>
+                    <div class="hero-features">
+                        <h2>Features Demonstrated</h2>
+                        <div class="feature-grid" id="feature-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="hero-cta">
+                        <a href="/audio" class="btn btn-primary neon-border" data-section="audio">Explore Demos</a>
+                        <a href="https://github.com/D0kRay/D0kRay.github.io" class="btn btn-secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CSS Demos Section -->
+        <section id="section-css-demos" class="section" aria-labelledby="css-title" hidden>
+            <div class="section-container">
+                <h2 id="css-title" class="section-title">CSS Capabilities</h2>
+                <p class="section-desc">Pure CSS demonstrations — no JavaScript involved in these visual effects.</p>
+                <div id="css-demos-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- Audio Section -->
+        <section id="section-audio" class="section" aria-labelledby="audio-title" hidden>
+            <div class="section-container">
+                <h2 id="audio-title" class="section-title">Web Audio API</h2>
+                <p class="section-desc">Synthesizer, audio visualization, and real-time frequency analysis.</p>
+                <div id="audio-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- Canvas Section -->
+        <section id="section-canvas" class="section" aria-labelledby="canvas-title" hidden>
+            <div class="section-container">
+                <h2 id="canvas-title" class="section-title">Canvas 2D</h2>
+                <p class="section-desc">Particle systems, interactive drawing, and real-time rendering.</p>
+                <div id="canvas-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- WebGL Section -->
+        <section id="section-webgl" class="section" aria-labelledby="webgl-title" hidden>
+            <div class="section-container">
+                <h2 id="webgl-title" class="section-title">WebGL 3D</h2>
+                <p class="section-desc">Raw WebGL shader programming — 3D rendering without any library.</p>
+                <div id="webgl-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- Speech Section -->
+        <section id="section-speech" class="section" aria-labelledby="speech-title" hidden>
+            <div class="section-container">
+                <h2 id="speech-title" class="section-title">Speech APIs</h2>
+                <p class="section-desc">Speech recognition (voice-to-text) and speech synthesis (text-to-voice).</p>
+                <div id="speech-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- Camera Section -->
+        <section id="section-camera" class="section" aria-labelledby="camera-title" hidden>
+            <div class="section-container">
+                <h2 id="camera-title" class="section-title">Camera & Media</h2>
+                <p class="section-desc">Live camera feed with real-time CSS filters and image capture.</p>
+                <div id="camera-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="section-location" class="section" aria-labelledby="location-title" hidden>
+            <div class="section-container">
+                <h2 id="location-title" class="section-title">Geolocation</h2>
+                <p class="section-desc">Your location on a map using the Geolocation API and Leaflet.</p>
+                <div id="location-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- Sensors Section -->
+        <section id="section-sensors" class="section" aria-labelledby="sensors-title" hidden>
+            <div class="section-container">
+                <h2 id="sensors-title" class="section-title">Device Sensors</h2>
+                <p class="section-desc">Battery, network info, device orientation, vibration, and more.</p>
+                <div id="sensors-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- Storage Section -->
+        <section id="section-storage" class="section" aria-labelledby="storage-title" hidden>
+            <div class="section-container">
+                <h2 id="storage-title" class="section-title">Client Storage</h2>
+                <p class="section-desc">IndexedDB and LocalStorage — persistent data without a server.</p>
+                <div id="storage-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- Workers Section -->
+        <section id="section-workers" class="section" aria-labelledby="workers-title" hidden>
+            <div class="section-container">
+                <h2 id="workers-title" class="section-title">Web Workers</h2>
+                <p class="section-desc">Heavy computation off the main thread — Mandelbrot set generator.</p>
+                <div id="workers-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- WebRTC Section -->
+        <section id="section-webrtc" class="section" aria-labelledby="webrtc-title" hidden>
+            <div class="section-container">
+                <h2 id="webrtc-title" class="section-title">WebRTC</h2>
+                <p class="section-desc">Peer-to-peer data channels — real-time communication in the browser.</p>
+                <div id="webrtc-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- Web Components Section -->
+        <section id="section-components" class="section" aria-labelledby="components-title" hidden>
+            <div class="section-container">
+                <h2 id="components-title" class="section-title">Web Components</h2>
+                <p class="section-desc">Custom Elements, Shadow DOM, and HTML Templates.</p>
+                <div id="components-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- More APIs Section -->
+        <section id="section-more" class="section" aria-labelledby="more-title" hidden>
+            <div class="section-container">
+                <h2 id="more-title" class="section-title">More Browser APIs</h2>
+                <p class="section-desc">Clipboard, Notifications, Drag & Drop, Share, Picture-in-Picture, and more.</p>
+                <div id="more-content" class="demo-area"></div>
+            </div>
+        </section>
+
+        <!-- GitHub Section -->
+        <section id="section-github" class="section" aria-labelledby="github-title" hidden>
+            <div class="section-container">
+                <h2 id="github-title" class="section-title">GitHub Integration</h2>
+                <p class="section-desc">Live data from the GitHub API — repos, stats, and weather widget.</p>
+                <div id="github-content" class="demo-area"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer glass">
+        <div class="footer-inner">
+            <p>Built with zero dependencies. Hosted free on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>.</p>
+            <p class="footer-meta">
+                <span id="footer-pwa-status">PWA: checking...</span> ·
+                <span id="footer-online-status">Online</span> ·
+                <span id="footer-perf">Load: measuring...</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast" role="alert" aria-live="polite" hidden></div>
+
+    <!-- Leaflet JS for maps (loaded async) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin defer></script>
+
+    <!-- App Entry -->
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>
