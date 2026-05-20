@@ -2,14 +2,14 @@
  * Service Worker — Offline caching & PWA support
  */
 
-const CACHE_NAME = 'dokray-v1';
+const CACHE_NAME = 'dokray-v2';
 const STATIC_ASSETS = [
-    '/',
-    '/index.html',
-    '/css/style.css',
-    '/js/app.js',
-    '/manifest.json',
-    '/assets/icons/favicon.svg',
+    '/github_website/',
+    '/github_website/index.html',
+    '/github_website/css/style.css',
+    '/github_website/js/app.js',
+    '/github_website/manifest.json',
+    '/github_website/assets/icons/favicon.svg',
 ];
 
 // Install — cache static assets
@@ -62,7 +62,7 @@ self.addEventListener('fetch', (event) => {
                     if (cached) return cached;
                     // For navigation requests, return index.html (SPA)
                     if (request.mode === 'navigate') {
-                        return caches.match('/index.html');
+                        return caches.match('/github_website/index.html');
                     }
                     return new Response('Offline', { status: 503 });
                 });

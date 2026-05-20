@@ -3,6 +3,9 @@
  * SPA Router, Theme System, Feature Detection, Lazy Demo Loading
  */
 
+// ============ Base Path ============
+const BASE_PATH = '/github_website';
+
 // ============ Feature List ============
 const FEATURES = [
     { name: 'Service Worker (PWA)', api: 'serviceWorker' in navigator },
@@ -62,7 +65,7 @@ class Router {
             if (link) {
                 e.preventDefault();
                 const section = link.dataset.section;
-                const href = link.getAttribute('href') || `/${section}`;
+                const href = section === 'home' ? `${BASE_PATH}/` : `${BASE_PATH}/${section}`;
                 this.navigate(href);
             }
         });
@@ -82,7 +85,9 @@ class Router {
     }
 
     pathToSection(path) {
-        const clean = path.replace(/^\/|\/$/g, '') || 'home';
+        // Strip the base path prefix
+        let clean = path.replace(new RegExp(`^${BASE_PATH}`), '');
+        clean = clean.replace(/^\/|\/$/g, '') || 'home';
         return clean;
     }
 
@@ -125,20 +130,20 @@ class Router {
         if (sectionId === 'home' || this.demoCache.has(sectionId)) return;
 
         const demoMap = {
-            'css-demos': '/js/demos/css-demos.js',
-            'audio': '/js/demos/audio.js',
-            'canvas': '/js/demos/canvas.js',
-            'webgl': '/js/demos/webgl.js',
-            'speech': '/js/demos/speech.js',
-            'camera': '/js/demos/camera.js',
-            'location': '/js/demos/geolocation.js',
-            'sensors': '/js/demos/sensors.js',
-            'storage': '/js/demos/storage.js',
-            'workers': '/js/demos/workers.js',
-            'webrtc': '/js/demos/webrtc.js',
-            'components': '/js/demos/webcomponents.js',
-            'more': '/js/demos/more-apis.js',
-            'github': '/js/demos/github-api.js',
+            'css-demos': `${BASE_PATH}/js/demos/css-demos.js`,
+            'audio': `${BASE_PATH}/js/demos/audio.js`,
+            'canvas': `${BASE_PATH}/js/demos/canvas.js`,
+            'webgl': `${BASE_PATH}/js/demos/webgl.js`,
+            'speech': `${BASE_PATH}/js/demos/speech.js`,
+            'camera': `${BASE_PATH}/js/demos/camera.js`,
+            'location': `${BASE_PATH}/js/demos/geolocation.js`,
+            'sensors': `${BASE_PATH}/js/demos/sensors.js`,
+            'storage': `${BASE_PATH}/js/demos/storage.js`,
+            'workers': `${BASE_PATH}/js/demos/workers.js`,
+            'webrtc': `${BASE_PATH}/js/demos/webrtc.js`,
+            'components': `${BASE_PATH}/js/demos/webcomponents.js`,
+            'more': `${BASE_PATH}/js/demos/more-apis.js`,
+            'github': `${BASE_PATH}/js/demos/github-api.js`,
         };
 
         const modulePath = demoMap[sectionId];
@@ -216,7 +221,7 @@ document.getElementById('install-btn')?.addEventListener('click', async () => {
 async function registerSW() {
     if ('serviceWorker' in navigator) {
         try {
-            const reg = await navigator.serviceWorker.register('/sw.js');
+            const reg = await navigator.serviceWorker.register(`${BASE_PATH}/sw.js`);
             console.log('SW registered:', reg.scope);
             document.getElementById('footer-pwa-status').textContent = 'PWA: active';
         } catch (err) {

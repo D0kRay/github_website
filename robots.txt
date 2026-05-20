@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://D0kRay.github.io/sitemap.xml
+Sitemap: https://d0kray.github.io/github_website/sitemap.xml

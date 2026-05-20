@@ -12,7 +12,7 @@
         const hash = window.location.hash;
         // Only redirect if it's not a real file (no extension or common web extensions)
         if (!path.match(/\.(html|js|css|json|png|jpg|svg|ico|xml|txt|woff2?)$/)) {
-            window.location.replace('/' + '?p=' + encodeURIComponent(path) + (search ? '&q=' + encodeURIComponent(search) : '') + hash);
+            window.location.replace('/github_website/' + '?p=' + encodeURIComponent(path) + (search ? '&q=' + encodeURIComponent(search) : '') + hash);
         }
     </script>
     <style>
